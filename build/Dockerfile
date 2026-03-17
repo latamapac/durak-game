@@ -20,5 +20,6 @@ COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=builder /app/durak /app/
 COPY ./html/ /app/html/
 COPY ./version /app/version
+ENV PORT=8007
 EXPOSE 8007
-ENTRYPOINT ["/app/durak", "--addr=:8007", "--env=production"]
+ENTRYPOINT ["/bin/sh", "-c", "/app/durak --addr=:${PORT} --env=production"]
